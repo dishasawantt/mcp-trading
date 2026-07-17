@@ -20,7 +20,7 @@ mapper = {
 _ACCENT = ["#22d3ee", "#a78bfa", "#34d399", "#fb923c"]
 
 
-class Trader:
+class DashboardTrader:
     def __init__(self, name: str, lastname: str, model_name: str, accent_index: int = 0):
         self.name = name
         self.lastname = lastname
@@ -159,7 +159,7 @@ class Trader:
 
 
 class TraderView:
-    def __init__(self, trader: Trader):
+    def __init__(self, trader: DashboardTrader):
         self.trader = trader
         self.portfolio_value = None
         self.chart = None
@@ -258,7 +258,7 @@ def _build_background_css() -> str:
 
 def create_ui():
     traders = [
-        Trader(trader_name, lastname, model_name, accent_index=i)
+        DashboardTrader(trader_name, lastname, model_name, accent_index=i)
         for i, (trader_name, lastname, model_name) in enumerate(zip(names, lastnames, short_model_names))
     ]
     trader_views = [TraderView(trader) for trader in traders]
