@@ -1,0 +1,21 @@
+services:
+  dashboard:
+    build: .
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    volumes:
+      - ./accounts.db:/app/accounts.db
+    command: ["uv", "run", "app.py"]
+
+  trading-floor:
+    build: .
+    env_file:
+      - .env
+    volumes:
+      - ./accounts.db:/app/accounts.db
+      - ./memory:/app/memory
+    command: ["uv", "run", "trading_floor.py"]
+    depends_on:
+      - dashboard
